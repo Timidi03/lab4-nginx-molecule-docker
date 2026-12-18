@@ -13,3 +13,6 @@ argument_specs:
         type: str
       webserver_gzip:
         type: bool
+      webserver_extra_packages:
+        type: list
+        elements: str

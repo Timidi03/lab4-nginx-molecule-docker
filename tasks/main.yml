@@ -62,3 +62,9 @@
       ansible.builtin.command: nginx
       when: webserver_process.rc != 0
       changed_when: true
+
+- name: Install optional packages
+  ansible.builtin.package:
+    name: "{{ webserver_extra_packages }}"
+    state: present
+  when: webserver_extra_packages | length > 0

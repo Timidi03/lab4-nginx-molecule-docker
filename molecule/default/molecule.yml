@@ -21,3 +21,8 @@ provisioner:
         webserver_container_mode: true
 verifier:
   name: ansible
+scenario:
+  create_sequence: [create]
+  converge_sequence: [create, converge]
+  destroy_sequence: [destroy]
+  test_sequence: [destroy, syntax, create, converge, idempotence, verify, destroy]
