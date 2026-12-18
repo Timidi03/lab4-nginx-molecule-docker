@@ -3,4 +3,6 @@ server {
     server_name localhost 127.0.0.1 {{ inventory_hostname }};
     root {{ webserver_root }};
     index index.html;
+    gzip {{ "on" if webserver_gzip else "off" }};
+    gzip_min_length 1;
 }

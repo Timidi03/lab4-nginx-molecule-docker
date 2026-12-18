@@ -1,2 +1,9 @@
 ---
 dependencies: []
+galaxy_info:
+  namespace: timidi03
+  role_name: webserver
+  author: Timidi03
+  description: Configure Nginx on Ubuntu and Rocky Linux
+  license: All Rights Reserved
+  min_ansible_version: "2.18"

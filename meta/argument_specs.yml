@@ -11,3 +11,5 @@ argument_specs:
         type: path
       webserver_site_title:
         type: str
+      webserver_gzip:
+        type: bool
