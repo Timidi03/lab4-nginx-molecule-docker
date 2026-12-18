@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en">
+<title>{{ webserver_site_title | e }}</title>
+<h1>{{ webserver_site_title | e }}</h1>
+<p>{{ inventory_hostname }} / {{ ansible_facts['distribution'] }}
+{{ ansible_facts['distribution_version'] }}</p>
+</html>

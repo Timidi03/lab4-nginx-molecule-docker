@@ -1,0 +1,6 @@
+---
+- name: Remove Debian default site
+  ansible.builtin.file:
+    path: "{{ webserver_default }}"
+    state: absent
+  notify: Reload nginx

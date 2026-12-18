@@ -1,0 +1,6 @@
+server {
+    listen {{ webserver_port }};
+    server_name localhost 127.0.0.1 {{ inventory_hostname }};
+    root {{ webserver_root }};
+    index index.html;
+}

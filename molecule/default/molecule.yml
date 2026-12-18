@@ -1,0 +1,23 @@
+---
+driver:
+  name: docker
+platforms:
+  - name: lr418-ubuntu
+    image: lr418-ubuntu:base
+    pre_build_image: true
+    command: sleep infinity
+  - name: lr418-rocky
+    image: lr418-rocky:base
+    pre_build_image: true
+    command: sleep infinity
+provisioner:
+  env:
+    ANSIBLE_ROLES_PATH: "${MOLECULE_PROJECT_DIRECTORY}/.."
+  name: ansible
+  inventory:
+    group_vars:
+      all:
+        ansible_python_interpreter: /usr/bin/python3
+        webserver_container_mode: true
+verifier:
+  name: ansible

@@ -1,0 +1,64 @@
+---
+- name: Load distribution settings
+  ansible.builtin.include_vars: "{{ ansible_facts['os_family'] }}.yml"
+
+- name: Install web server
+  ansible.builtin.package:
+    name: "{{ webserver_package }}"
+    state: present
+
+- name: Apply distribution settings
+  ansible.builtin.include_tasks: "{{ ansible_facts['os_family'] }}.yml"
+
+- name: Create document root
+  ansible.builtin.file:
+    path: "{{ webserver_root }}"
+    state: directory
+    mode: "0755"
+
+- name: Deploy page
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ webserver_root }}/index.html"
+    mode: "0644"
+
+- name: Configure site
+  ansible.builtin.template:
+    src: site.conf.j2
+    dest: "{{ webserver_conf }}"
+    mode: "0644"
+  notify: Reload nginx
+
+- name: Validate configuration
+  ansible.builtin.command: nginx -t
+  changed_when: false
+  when: not ansible_check_mode
+
+- name: Enable service on VM
+  ansible.builtin.service:
+    name: "{{ webserver_service }}"
+    state: started
+    enabled: true
+  when: not webserver_container_mode
+
+- name: Manage process in Docker
+  when: webserver_container_mode and not ansible_check_mode
+  block:
+    - name: Check master process
+      ansible.builtin.shell: |
+        pid=$(cat /run/nginx.pid 2>/dev/null) || exit 1
+        grep -qx nginx "/proc/$pid/comm"
+      register: webserver_process
+      failed_when: false
+      changed_when: false
+
+    - name: Remove stale PID
+      ansible.builtin.file:
+        path: /run/nginx.pid
+        state: absent
+      when: webserver_process.rc != 0
+
+    - name: Start Nginx
+      ansible.builtin.command: nginx
+      when: webserver_process.rc != 0
+      changed_when: true

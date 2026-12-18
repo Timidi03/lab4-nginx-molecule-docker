@@ -1,0 +1,18 @@
+---
+- name: Verify the website
+  hosts: all
+  tasks:
+    - name: Request page
+      ansible.builtin.uri:
+        url: http://127.0.0.1/
+        return_content: true
+        status_code: 200
+      register: page
+
+    - name: Verify title and node identity
+      ansible.builtin.assert:
+        that:
+          - "'<h1>Docker Lab 4</h1>' in page.content"
+          - inventory_hostname in page.content
+          - ansible_facts['distribution'] in page.content
+        success_msg: "HTTP {{ page.status }} / {{ inventory_hostname }} OK"

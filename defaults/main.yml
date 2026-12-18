@@ -1,0 +1,5 @@
+---
+webserver_container_mode: false
+webserver_root: /var/www/lab
+webserver_site_title: Docker Lab 4
+webserver_port: 80

@@ -1,0 +1,13 @@
+---
+- name: Reload in Docker
+  ansible.builtin.command: nginx -s reload
+  when: webserver_container_mode and not ansible_check_mode
+  changed_when: true
+  listen: Reload nginx
+
+- name: Reload on VM
+  ansible.builtin.service:
+    name: "{{ webserver_service }}"
+    state: reloaded
+  when: not webserver_container_mode
+  listen: Reload nginx

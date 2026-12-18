@@ -1,0 +1,14 @@
+---
+- name: Remove RedHat default site
+  ansible.builtin.file:
+    path: "{{ webserver_default }}"
+    state: absent
+  notify: Reload nginx
+
+- name: Allow web traffic on a VM
+  ansible.posix.firewalld:
+    port: "{{ webserver_port }}/tcp"
+    permanent: true
+    immediate: true
+    state: enabled
+  when: not webserver_container_mode
